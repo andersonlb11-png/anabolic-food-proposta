@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANABOLIC FOOD — Proposta de Distribuição | Rodrigo</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #f5f5f0;
+    color: #1a1a1a;
+    padding: 24px 16px;
+    min-height: 100vh;
+  }
+  .page { max-width: 720px; margin: 0 auto; }
+
+  /* HERO */
+  .hero {
+    background: #0d1f0f;
+    border-radius: 16px;
+    padding: 2.5rem 2rem 2rem;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(29,158,117,0.15);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 30%;
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: rgba(186,117,23,0.1);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(29,158,117,0.25);
+    color: #5DCAA5;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+    border: 1px solid rgba(93,202,165,0.3);
+  }
+  .hero h1 { font-size: 26px; font-weight: 600; color: #ffffff; line-height: 1.2; margin-bottom: 0.5rem; }
+  .hero h1 span { color: #1D9E75; }
+  .hero p { color: rgba(255,255,255,0.6); font-size: 15px; line-height: 1.6; max-width: 480px; }
+  .hero-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 1.5rem; position: relative; z-index: 1; }
+  .hero-stat { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 14px; }
+  .hero-stat .val { font-size: 22px; font-weight: 600; color: #5DCAA5; }
+  .hero-stat .lbl { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 2px; }
+
+  /* SECTIONS */
+  .section-label { font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: #888; margin-bottom: 8px; }
+  .section-title { font-size: 18px; font-weight: 600; color: #1a1a1a; margin-bottom: 14px; }
+  .section-intro { font-size: 13px; color: #555; line-height: 1.65; margin-bottom: 16px; }
+  .section-intro b { color: #1a1a1a; }
+  .section-intro a { color: #0F6E56; font-weight: 600; }
+
+  /* CARDS CATEGORIAS */
+  .cat-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; margin-bottom: 20px; }
+  .cat-card { border-radius: 10px; padding: 14px 16px; border: 1px solid; }
+  .cat-card.fit { background: #E1F5EE; border-color: #9FE1CB; }
+  .cat-card.lc  { background: #FAEEDA; border-color: #FAC775; }
+  .cat-card.pb  { background: #EAF3DE; border-color: #C0DD97; }
+  .cat-card.es  { background: #EEEDFE; border-color: #CECBF6; }
+  .cat-tag { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; }
+  .cat-card.fit .cat-tag { color: #0F6E56; }
+  .cat-card.lc  .cat-tag { color: #854F0B; }
+  .cat-card.pb  .cat-tag { color: #3B6D11; }
+  .cat-card.es  .cat-tag { color: #3C3489; }
+  .cat-card .items { font-size: 13px; color: #555; margin-bottom: 10px; }
+  .cat-price-row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .price-badge { font-size: 12px; padding: 3px 8px; border-radius: 20px; font-weight: 600; }
+  .price-cost { background: rgba(0,0,0,0.08); color: #555; }
+  .price-sale { background: #1D9E75; color: #fff; }
+  .arrow-sym { color: #888; font-size: 11px; }
+
+  /* DIVIDER */
+  .divider { border: none; border-top: 1px solid #e5e5e0; margin: 24px 0; }
+
+  /* STRATEGY BOX */
+  .strategy-box { background: #f9f9f6; border-radius: 14px; padding: 1.25rem; margin-bottom: 16px; border: 1px solid #e5e5e0; }
+  .strategy-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .price-col-label { font-size: 12px; color: #888; margin-bottom: 10px; font-weight: 600; }
+  .price-row { display: flex; justify-content: space-between; align-items: center; padding: 7px 0; border-bottom: 1px solid #e8e8e3; font-size: 13px; }
+  .price-row:last-child { border-bottom: none; }
+  .price-cat { color: #666; }
+  .price-vals { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+  .old-price { color: #aaa; text-decoration: line-through; font-size: 12px; }
+  .new-price-green { color: #1D9E75; font-weight: 600; }
+  .uplift { background: #EAF3DE; color: #3B6D11; font-size: 10px; padding: 2px 6px; border-radius: 10px; font-weight: 600; }
+
+  /* KIT BUILDER */
+  .kit-box { background: #0d1f0f; border-radius: 14px; padding: 1.25rem; margin-bottom: 20px; }
+  .kit-box .kit-title { font-size: 14px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+  .kit-box .kit-sub { font-size: 12px; color: rgba(255,255,255,0.5); margin-bottom: 14px; }
+  .kit-buttons { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .kit-btn {
+    background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 8px; padding: 7px 14px; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .kit-btn.active { background: #1D9E75; border-color: #1D9E75; }
+  .kit-slider-row { margin-bottom: 14px; }
+  .kit-slider-label { display: flex; justify-content: space-between; font-size: 12px; color: rgba(255,255,255,0.6); margin-bottom: 6px; }
+  .kit-slider-label span { font-weight: 600; color: #5DCAA5; }
+  .kit-box input[type=range] {
+    width: 100%; -webkit-appearance: none; appearance: none;
+    height: 4px; background: rgba(255,255,255,0.2); border-radius: 2px; outline: none;
+  }
+  .kit-box input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 18px; height: 18px;
+    border-radius: 50%; background: #5DCAA5; cursor: pointer;
+    border: 2px solid #0d1f0f; box-shadow: 0 0 0 1px #5DCAA5;
+  }
+  .kit-result { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; margin-top: 4px; }
+  .kr-card { background: rgba(255,255,255,0.06); border-radius: 10px; padding: 12px; border: 1px solid rgba(255,255,255,0.08); }
+  .kr-card .kr-label { font-size: 10px; color: rgba(255,255,255,0.45); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .kr-card .kr-val { font-size: 17px; font-weight: 700; color: #fff; }
+  .kr-card.kr-green .kr-val { color: #5DCAA5; }
+  .kr-card .kr-strike { font-size: 12px; color: rgba(255,255,255,0.4); text-decoration: line-through; margin-left: 6px; }
+
+  /* PROFIT HERO */
+  .profit-hero { background: #0d1f0f; border-radius: 14px; padding: 1.5rem; margin-bottom: 20px; }
+  .profit-hero .label { color: rgba(255,255,255,0.5); font-size: 12px; margin-bottom: 4px; }
+  .profit-hero .big-num { font-size: 40px; font-weight: 700; color: #5DCAA5; line-height: 1; }
+  .profit-hero .sub { color: rgba(255,255,255,0.55); font-size: 13px; margin-top: 6px; }
+  .profit-row { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-top: 1rem; }
+  .p-card { background: rgba(255,255,255,0.06); border-radius: 10px; padding: 14px; border: 1px solid rgba(255,255,255,0.08); }
+  .p-card .p-label { font-size: 11px; color: rgba(255,255,255,0.45); margin-bottom: 4px; }
+  .p-card .p-val { font-size: 16px; font-weight: 600; color: #fff; }
+  .p-card .p-green { color: #5DCAA5; }
+
+  /* SCENARIO GRID */
+  .scenario-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+  .sc-card { border-radius: 14px; padding: 1.25rem; border: 1px solid #e5e5e0; background: #fff; }
+  .sc-card .sc-title { font-size: 13px; font-weight: 600; color: #1a1a1a; margin-bottom: 4px; }
+  .sc-card .sc-sub { font-size: 12px; color: #666; margin-bottom: 12px; line-height: 1.5; }
+  .sc-card .sc-val { font-size: 26px; font-weight: 700; color: #1D9E75; }
+  .sc-card .sc-period { font-size: 11px; color: #888; margin-top: 2px; }
+  .sc-card.highlight { background: #E1F5EE; border-color: #5DCAA5; }
+  .sc-card.highlight .sc-val { color: #0F6E56; }
+
+  /* CALCULATOR */
+  .calc-box { background: #f9f9f6; border-radius: 14px; padding: 1.25rem; margin-bottom: 20px; border: 1px solid #e5e5e0; }
+  .slider-row { margin-bottom: 14px; }
+  .slider-label { display: flex; justify-content: space-between; font-size: 13px; color: #666; margin-bottom: 6px; }
+  .slider-label span { font-weight: 600; color: #1a1a1a; }
+  .slider-caption { font-size: 11px; color: #999; margin-top: 4px; }
+  input[type=range] {
+    width: 100%; -webkit-appearance: none; appearance: none;
+    height: 4px; background: #d0d0c8; border-radius: 2px; outline: none;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 18px; height: 18px;
+    border-radius: 50%; background: #1D9E75; cursor: pointer;
+    border: 2px solid #fff; box-shadow: 0 0 0 1px #1D9E75;
+  }
+  .calc-result { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; margin-top: 14px; }
+  .cr-card { background: #fff; border-radius: 10px; padding: 12px; border: 1px solid #e5e5e0; text-align: center; }
+  .cr-card .cr-label { font-size: 11px; color: #888; margin-bottom: 4px; }
+  .cr-card .cr-val { font-size: 18px; font-weight: 600; color: #1a1a1a; }
+  .cr-card.cr-highlight { background: #E1F5EE; border-color: #5DCAA5; }
+  .cr-card.cr-highlight .cr-val { color: #0F6E56; }
+  .cr-card.cr-warn .cr-val { color: #b04545; }
+
+  /* COMBO GRID */
+  .combo-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 20px; }
+  .combo-card { border-radius: 12px; border: 1px solid #e5e5e0; padding: 14px; background: #fff; }
+  .combo-card.popular { border: 2px solid #1D9E75; background: #E1F5EE; }
+  .combo-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+  .combo-name { font-size: 13px; font-weight: 600; color: #1a1a1a; }
+  .combo-badge { font-size: 10px; padding: 2px 7px; border-radius: 10px; background: #1D9E75; color: #fff; font-weight: 600; white-space: nowrap; }
+  .combo-desc { font-size: 12px; color: #666; margin-bottom: 10px; line-height: 1.4; }
+  .combo-price { font-size: 20px; font-weight: 700; color: #1D9E75; }
+  .combo-old { font-size: 12px; color: #aaa; text-decoration: line-through; }
+  .combo-margin { margin-top: 6px; font-size: 11px; color: #888; }
+  .combo-margin span { color: #0F6E56; font-weight: 700; }
+
+  /* APP SIMULATION (Trend SuperApp) */
+  .app-box { background: linear-gradient(135deg, #15102b, #1f1840); border-radius: 14px; padding: 1.25rem; margin-bottom: 20px; border: 1px solid #2e2654; }
+  .app-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; flex-wrap: wrap; gap: 8px; }
+  .app-title { font-size: 14px; font-weight: 600; color: #fff; }
+  .app-link { font-size: 11px; color: #b9a7ff; text-decoration: none; border: 1px solid rgba(185,167,255,0.3); padding: 4px 10px; border-radius: 20px; }
+  .app-slider-row { margin-bottom: 14px; }
+  .app-slider-label { display: flex; justify-content: space-between; font-size: 12px; color: rgba(255,255,255,0.6); margin-bottom: 6px; }
+  .app-slider-label span { font-weight: 600; color: #c7b8ff; }
+  .app-box input[type=range] {
+    width: 100%; -webkit-appearance: none; appearance: none;
+    height: 4px; background: rgba(255,255,255,0.15); border-radius: 2px; outline: none;
+  }
+  .app-box input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 18px; height: 18px;
+    border-radius: 50%; background: #b9a7ff; cursor: pointer;
+    border: 2px solid #15102b; box-shadow: 0 0 0 1px #b9a7ff;
+  }
+  .app-result { display: grid; grid-template-columns: repeat(2,1fr); gap: 10px; margin-top: 4px; }
+  .ar-card { background: rgba(255,255,255,0.07); border-radius: 10px; padding: 12px; border: 1px solid rgba(255,255,255,0.1); }
+  .ar-card .ar-label { font-size: 10px; color: rgba(255,255,255,0.45); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .ar-card .ar-val { font-size: 17px; font-weight: 700; color: #fff; }
+  .ar-card.ar-green .ar-val { color: #b9a7ff; }
+  .app-note { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 12px; line-height: 1.5; }
+
+  /* STEPS */
+  .steps { margin-bottom: 20px; }
+  .step { display: flex; gap: 14px; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid #e8e8e3; }
+  .step:last-child { border-bottom: none; }
+  .step-num {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: #0d1f0f; color: #5DCAA5;
+    font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 1px;
+  }
+  .step-title { font-size: 14px; font-weight: 600; color: #1a1a1a; margin-bottom: 4px; }
+  .step-desc { font-size: 13px; color: #666; line-height: 1.55; }
+
+  /* CTA */
+  .cta-box {
+    background: #0d1f0f;
+    border-radius: 16px; padding: 2.5rem 2rem;
+    text-align: center; margin-bottom: 20px;
+  }
+  .cta-box h3 { font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+  .cta-box p { font-size: 14px; color: rgba(255,255,255,0.6); margin-bottom: 1.5rem; line-height: 1.6; }
+  .cta-btn {
+    display: inline-block; background: #1D9E75; color: #fff;
+    font-size: 15px; font-weight: 600; padding: 14px 32px;
+    border-radius: 10px; cursor: pointer; border: none;
+    text-decoration: none;
+  }
+  .cta-btn:hover { background: #0F6E56; }
+
+  /* FOOTER */
+  .footer { text-align: center; font-size: 12px; color: #aaa; padding: 16px 0 8px; }
+
+  /* RESPONSIVE */
+  @media (max-width: 520px) {
+    .cat-grid, .scenario-grid, .combo-grid,
+    .hero-stats, .strategy-grid, .profit-row { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 22px; }
+    .profit-hero .big-num { font-size: 30px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">Proposta Exclusiva de Distribuição</div>
+    <h1>Rodrigo, bem-vindo<br>ao ecossistema <span>ANABOLIC FOOD</span></h1>
+    <p>Você tem a estrutura. Nós temos o produto. Juntos, atendemos mais de 500 cidades com refeições saudáveis de alta demanda.</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="val">500+</div>
+        <div class="lbl">Cidades atendidas</div>
+      </div>
+      <div class="hero-stat">
+        <div class="val">29 pratos</div>
+        <div class="lbl">No portfólio atual</div>
+      </div>
+      <div class="hero-stat">
+        <div class="val">~R$10/un</div>
+        <div class="lbl">Margem na venda avulsa</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PORTFÓLIO -->
+  <div class="section-label">Portfólio de produtos</div>
+  <div class="section-title">4 linhas de refeições saudáveis</div>
+  <div class="cat-grid">
+    <div class="cat-card fit">
+      <div class="cat-tag">Linha Fit</div>
+      <div class="items">9 opções — frango, massas, arroz</div>
+      <div class="cat-price-row">
+        <span class="price-badge price-cost">Custo R$24,90</span>
+        <span class="arrow-sym">→</span>
+        <span class="price-badge price-sale">Venda R$29,90</span>
+      </div>
+    </div>
+    <div class="cat-card lc">
+      <div class="cat-tag">Low Carb</div>
+      <div class="items">3 opções — chili, risoto, escondidinho</div>
+      <div class="cat-price-row">
+        <span class="price-badge price-cost">Custo R$24,90</span>
+        <span class="arrow-sym">→</span>
+        <span class="price-badge price-sale">Venda R$29,90</span>
+      </div>
+    </div>
+    <div class="cat-card pb">
+      <div class="cat-tag">Plant Based</div>
+      <div class="items">2 opções — grão-de-bico, creme de milho</div>
+      <div class="cat-price-row">
+        <span class="price-badge price-cost">Custo R$24,90</span>
+        <span class="arrow-sym">→</span>
+        <span class="price-badge price-sale">Venda R$29,90</span>
+      </div>
+    </div>
+    <div class="cat-card es">
+      <div class="cat-tag">Essencial Slim</div>
+      <div class="items">15 opções — 200g e 300g, premium</div>
+      <div class="cat-price-row">
+        <span class="price-badge price-cost">Custo ~R$32</span>
+        <span class="arrow-sym">→</span>
+        <span class="price-badge price-sale">Venda ~R$37</span>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- ESTRATÉGIA DE PREÇO -->
+  <div class="section-label">Estratégia de precificação</div>
+  <div class="section-title">Kit fixa a recorrência. Avulso eleva a margem.</div>
+  <div class="section-intro">
+    O <b>+15%</b> não é aplicado em cima de tudo — ele é o preço da <b>venda avulsa</b> (unidade única, sem compromisso). Quem fecha um <b>kit de 7, 14 ou 21 refeições</b> — e isso é modulável, dá pra escalar pra 20 ou 30 — paga o <b>preço sugerido normal</b> e você garante recorrência e previsibilidade de demanda. Quem compra avulso, sem kit, paga o valor com <b>+15%</b>: isso cobre seu custo de atendimento pontual e empurra sua margem média pra cima.
+  </div>
+
+  <div class="strategy-box">
+    <div class="strategy-grid">
+      <div>
+        <div class="price-col-label">Preço no KIT (7 / 14 / 21 refeições)</div>
+        <div class="price-row"><span class="price-cat">Fit / LC / PB</span><span class="new-price-green">R$29,90</span></div>
+        <div class="price-row"><span class="price-cat">Essencial Slim (média)</span><span class="new-price-green">R$37,00</span></div>
+        <div class="price-row"><span class="price-cat">Sua margem por unidade</span><span class="new-price-green">+R$5,00</span></div>
+      </div>
+      <div>
+        <div class="price-col-label">Preço avulso (sem kit) — +15%</div>
+        <div class="price-row">
+          <span class="price-cat">Fit / LC / PB</span>
+          <span class="price-vals"><span class="old-price">R$29,90</span><span class="new-price-green">R$34,39</span><span class="uplift">+R$4,49</span></span>
+        </div>
+        <div class="price-row">
+          <span class="price-cat">Essencial Slim</span>
+          <span class="price-vals"><span class="old-price">R$37,00</span><span class="new-price-green">R$42,55</span><span class="uplift">+R$5,55</span></span>
+        </div>
+        <div class="price-row">
+          <span class="price-cat">Sua margem por unidade</span>
+          <span class="price-vals"><span class="old-price">R$5,00</span><span class="new-price-green">~R$10,00</span><span class="uplift">2× mais</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KIT BUILDER -->
+  <div class="kit-box">
+    <div class="kit-title">Monte o kit e veja a margem na hora</div>
+    <div class="kit-sub">Toque num tamanho pronto ou arraste o slider — base: linha Fit / LC / PB</div>
+    <div class="kit-buttons">
+      <button class="kit-btn" onclick="setKit(7)" id="kitBtn7">7 refeições</button>
+      <button class="kit-btn active" onclick="setKit(14)" id="kitBtn14">14 refeições</button>
+      <button class="kit-btn" onclick="setKit(21)" id="kitBtn21">21 refeições</button>
+      <button class="kit-btn" onclick="setKit(20)" id="kitBtn20">20 refeições</button>
+      <button class="kit-btn" onclick="setKit(30)" id="kitBtn30">30 refeições</button>
+    </div>
+    <div class="kit-slider-row">
+      <div class="kit-slider-label">Refeições no kit <span id="kitQtdVal">14</span></div>
+      <input type="range" min="5" max="30" value="14" step="1" id="kitSlider" oninput="updateKit()">
+    </div>
+    <div class="kit-result">
+      <div class="kr-card">
+        <div class="kr-label">Preço do kit (cliente paga)</div>
+        <div class="kr-val" id="kitTotalVal">R$ 418,60</div>
+      </div>
+      <div class="kr-card">
+        <div class="kr-label">Se fosse tudo avulso</div>
+        <div class="kr-val" id="kitAvulsoVal">R$ 481,46</div>
+      </div>
+      <div class="kr-card">
+        <div class="kr-label">Economia do cliente</div>
+        <div class="kr-val" id="kitEconomiaVal">R$ 62,86</div>
+      </div>
+      <div class="kr-card kr-green">
+        <div class="kr-label">Sua margem no kit</div>
+        <div class="kr-val" id="kitMargemVal">R$ 70,00</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- SIMULAÇÕES DE LUCRO -->
+  <div class="section-label">Simulações de lucro</div>
+  <div class="section-title">Os números que vão te convencer</div>
+
+  <div class="profit-hero">
+    <div class="label">Vendendo apenas 5.000 refeições avulsas (preço +15%)</div>
+    <div class="big-num">R$47.450</div>
+    <div class="sub">de margem bruta — sem contar kits, fidelização ou recompra</div>
+    <div class="profit-row">
+      <div class="p-card">
+        <div class="p-label">Receita total</div>
+        <div class="p-val p-green">R$171.950</div>
+      </div>
+      <div class="p-card">
+        <div class="p-label">Custo do produto</div>
+        <div class="p-val">R$124.500</div>
+      </div>
+      <div class="p-card">
+        <div class="p-label">Seu lucro bruto</div>
+        <div class="p-val p-green">R$47.450</div>
+      </div>
+      <div class="p-card">
+        <div class="p-label">Margem por unidade</div>
+        <div class="p-val p-green">R$9,49</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scenario-grid">
+    <div class="sc-card">
+      <div class="sc-title">Cenário conservador</div>
+      <div class="sc-sub">250 cidades (50% da rede) pedindo 10 refeições/dia cada, no preço de kit</div>
+      <div class="sc-val">R$375.000</div>
+      <div class="sc-period">/mês — receita bruta</div>
+    </div>
+    <div class="sc-card highlight">
+      <div class="sc-title">Cenário com venda avulsa (+15%)</div>
+      <div class="sc-sub">250 cidades × 10 refeições × 30 dias = 75.000 refeições</div>
+      <div class="sc-val">R$750.000</div>
+      <div class="sc-period">/mês de margem bruta</div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- CALCULADORA -->
+  <div class="section-label">Calculadora interativa</div>
+  <div class="section-title">Simule o seu cenário agora</div>
+
+  <div class="calc-box">
+    <div class="slider-row">
+      <div class="slider-label">Cidades ativas <span id="cidadesVal">250</span></div>
+      <input type="range" min="10" max="500" value="250" step="10" id="cidadesSlider" oninput="calcUpdate()">
+    </div>
+    <div class="slider-row">
+      <div class="slider-label">Refeições por cidade/dia <span id="refVal">10</span></div>
+      <input type="range" min="1" max="50" value="10" step="1" id="refSlider" oninput="calcUpdate()">
+    </div>
+    <div class="slider-row">
+      <div class="slider-label">Preço médio por refeição <span id="precoVal">R$ 29,90</span></div>
+      <input type="range" min="2590" max="5000" value="2990" step="10" id="precoSlider" oninput="calcUpdate()">
+      <div class="slider-caption">Arraste pra baixo pra simular um preço promocional (a partir de R$25,90)</div>
+    </div>
+    <div class="slider-row">
+      <div class="slider-label">Frete que você banca por pedido <span id="freteVal">R$ 5,00</span></div>
+      <input type="range" min="0" max="15" value="5" step="0.5" id="freteSlider" oninput="calcUpdate()">
+      <div class="slider-caption">Considerando 1 pedido por dia por cidade (entrega consolidada)</div>
+    </div>
+    <div class="calc-result">
+      <div class="cr-card">
+        <div class="cr-label">Refeições/mês</div>
+        <div class="cr-val" id="totalRef">75.000</div>
+      </div>
+      <div class="cr-card">
+        <div class="cr-label">Receita bruta/mês</div>
+        <div class="cr-val" id="receita">R$ 2.242.500</div>
+      </div>
+      <div class="cr-card cr-warn">
+        <div class="cr-label">Custo de frete/mês</div>
+        <div class="cr-val" id="custoFrete">R$ 37.500</div>
+      </div>
+      <div class="cr-card cr-highlight">
+        <div class="cr-label">Seu lucro líquido/mês</div>
+        <div class="cr-val" id="lucro">R$ 337.500</div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- COMBOS -->
+  <div class="section-label">Estratégia de combos</div>
+  <div class="section-title">Vender em pacote fideliza e eleva o ticket médio</div>
+
+  <div class="combo-grid">
+    <div class="combo-card">
+      <div class="combo-top"><div class="combo-name">Kit 7 dias</div></div>
+      <div class="combo-desc">7 refeições Fit à escolha do cliente</div>
+      <div class="combo-price">R$209,30</div>
+      <div class="combo-margin">Margem: <span>R$35,00</span></div>
+    </div>
+    <div class="combo-card popular">
+      <div class="combo-top">
+        <div class="combo-name">Kit 14 dias</div>
+        <div class="combo-badge">+ vendido</div>
+      </div>
+      <div class="combo-desc">14 refeições mistas, 1 por dia por 2 semanas</div>
+      <div class="combo-price">R$418,60</div>
+      <div class="combo-margin">Margem: <span>R$70,00</span></div>
+    </div>
+    <div class="combo-card">
+      <div class="combo-top"><div class="combo-name">Kit 21 dias</div></div>
+      <div class="combo-desc">21 refeições — fideliza o mês quase inteiro</div>
+      <div class="combo-price">R$627,90</div>
+      <div class="combo-margin">Margem: <span>R$105,00</span></div>
+    </div>
+  </div>
+
+  <!-- SIMULAÇÃO TREND SUPERAPP -->
+  <div class="section-label">Simulação na sua plataforma</div>
+  <div class="section-title">Quanto isso representa no Trend SuperApp</div>
+  <div class="section-intro">
+    A operação roda dentro do <b>Trend SuperApp</b> — a plataforma que você já usa pra entrega, no mesmo modelo do iFood. Você não está partindo do zero: já tem base de usuários cadastrados em mais de 500 cidades. Abaixo, simule quanto da sua base ativa, convertendo em pedidos de ANABOLIC FOOD, já representa em receita e lucro todo mês.
+  </div>
+
+  <div class="app-box">
+    <div class="app-header">
+      <div class="app-title">Funil de vendas — Trend SuperApp</div>
+      <a class="app-link" href="https://www.trendsuperapp.com.br/" target="_blank" rel="noopener">trendsuperapp.com.br ↗</a>
+    </div>
+
+    <div class="app-slider-row">
+      <div class="app-slider-label">Usuários ativos na plataforma (todas as cidades) <span id="appUsuariosVal">80.000</span></div>
+      <input type="range" min="5000" max="300000" value="80000" step="1000" id="appUsuariosSlider" oninput="updateApp()">
+    </div>
+    <div class="app-slider-row">
+      <div class="app-slider-label">Taxa de conversão em pedido/mês <span id="appConversaoVal">4%</span></div>
+      <input type="range" min="0.5" max="15" value="4" step="0.5" id="appConversaoSlider" oninput="updateApp()">
+    </div>
+    <div class="app-slider-row">
+      <div class="app-slider-label">Recompra média por comprador/mês <span id="appRecompraVal">3x</span></div>
+      <input type="range" min="1" max="12" value="3" step="1" id="appRecompraSlider" oninput="updateApp()">
+    </div>
+
+    <div class="app-result">
+      <div class="ar-card">
+        <div class="ar-label">Compradores únicos/mês</div>
+        <div class="ar-val" id="appCompradoresVal">3.200</div>
+      </div>
+      <div class="ar-card">
+        <div class="ar-label">Pedidos/mês</div>
+        <div class="ar-val" id="appPedidosVal">9.600</div>
+      </div>
+      <div class="ar-card">
+        <div class="ar-label">Receita/mês</div>
+        <div class="ar-val" id="appReceitaVal">R$ 287.040</div>
+      </div>
+      <div class="ar-card ar-green">
+        <div class="ar-label">Lucro estimado/mês</div>
+        <div class="ar-val" id="appLucroVal">R$ 48.000</div>
+      </div>
+    </div>
+    <div class="app-note">Cálculo no preço de kit (R$29,90/un, custo R$24,90), sem custo de frete — use a calculadora acima pra cruzar com frete e cenário avulso.</div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- PLANO DE AÇÃO -->
+  <div class="section-label">Plano de ação no app (modelo iFood)</div>
+  <div class="section-title">Como ativar a rede nas primeiras semanas</div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div>
+        <div class="step-title">Lance com o Kit 7 dias como isca</div>
+        <div class="step-desc">Clientes novos têm resistência ao primeiro pedido. Ofereça o kit menor como introdução, no preço sugerido. Custo de aquisição zero, margem ainda positiva.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div>
+        <div class="step-title">Crie categorias destacadas no app com banners</div>
+        <div class="step-desc">"Linha Fit", "Low Carb", "Plant Based" como abas do cardápio. Facilite a escolha e reduza o abandono de carrinho. O app premia quem é organizado nas listagens.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div>
+        <div class="step-title">Empurre o Kit 21 dias para quem comprou 2×</div>
+        <div class="step-desc">Após a segunda compra, acione mensagem no app com upgrade para o kit maior. Ticket médio salta de R$30 para R$628 e você garante demanda fixa do mês.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div>
+        <div class="step-title">Ative 10 cidades piloto primeiro</div>
+        <div class="step-desc">Escolha as 10 cidades com maior base de usuários ativos no Trend SuperApp. Valide a entrega e as avaliações. Com reviews positivos, escale para as outras 240 cidades com dados reais.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <div>
+        <div class="step-title">Meta de crescimento: +10% de cidades/mês</div>
+        <div class="step-desc">Crescendo 10% ao mês a partir de 50 cidades ativas, em 6 meses você atinge 88 cidades. A partir daí, a receita mensal ultrapassa R$300.000 bruto só com 10 pedidos/dia/cidade.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-box">
+    <h3>Rodrigo, os números estão aí.</h3>
+    <p>Você tem a capilaridade e o app. A ANABOLIC FOOD tem o produto.<br>A pergunta é: quando você quer começar?</p>
+    <a class="cta-btn" href="https://wa.me/?text=Tenho+interesse+em+distribuir+a+ANABOLIC+FOOD">Quero começar agora</a>
+  </div>
+
+  <div class="footer">ANABOLIC FOOD — Proposta confidencial elaborada para Rodrigo &bull; 2026</div>
+
+</div>
+
+<script>
+function milhar(n) {
+  var s = String(Math.round(n));
+  var r = '';
+  var c = 0;
+  for (var i = s.length - 1; i >= 0; i--) {
+    if (c > 0 && c % 3 === 0) r = '.' + r;
+    r = s[i] + r;
+    c++;
+  }
+  return r;
+}
+
+function fmt(n) {
+  if (Math.abs(n) >= 1000000) return 'R$ ' + (n / 1000000).toFixed(2).replace('.', ',') + 'M';
+  return 'R$ ' + milhar(n);
+}
+
+function fmt2(n) {
+  return 'R$ ' + milhar(Math.trunc(n)) + ',' + String(Math.round((Math.abs(n) % 1) * 100)).padStart(2,'0');
+}
+
+/* ---------- CALCULADORA PRINCIPAL ---------- */
+function calcUpdate() {
+  var cidades = parseInt(document.getElementById('cidadesSlider').value);
+  var ref     = parseInt(document.getElementById('refSlider').value);
+  var preco   = parseInt(document.getElementById('precoSlider').value) / 100;
+  var frete   = parseFloat(document.getElementById('freteSlider').value);
+  var custo   = 24.90;
+
+  document.getElementById('cidadesVal').textContent = cidades;
+  document.getElementById('refVal').textContent     = ref;
+  document.getElementById('precoVal').textContent   = 'R$ ' + preco.toFixed(2).replace('.', ',');
+  document.getElementById('freteVal').textContent   = 'R$ ' + frete.toFixed(2).replace('.', ',');
+
+  var totalRef    = cidades * ref * 30;
+  var pedidosMes  = cidades * 30;
+  var receita     = totalRef * preco;
+  var custoFrete  = pedidosMes * frete;
+  var lucroBruto  = totalRef * (preco - custo);
+  var lucroLiquido = lucroBruto - custoFrete;
+
+  document.getElementById('totalRef').textContent   = milhar(totalRef);
+  document.getElementById('receita').textContent     = fmt(receita);
+  document.getElementById('custoFrete').textContent  = fmt(custoFrete);
+  document.getElementById('lucro').textContent        = fmt(lucroLiquido);
+}
+
+/* ---------- KIT BUILDER ---------- */
+var kitButtons = [7,14,21,20,30];
+
+function setKit(n) {
+  document.getElementById('kitSlider').value = n;
+  updateKit();
+}
+
+function updateKit() {
+  var qtd = parseInt(document.getElementById('kitSlider').value);
+  var precoKit    = 29.90;
+  var precoAvulso = 34.39;
+  var custo       = 24.90;
+
+  document.getElementById('kitQtdVal').textContent = qtd;
+
+  var kitTotal    = qtd * precoKit;
+  var avulsoTotal = qtd * precoAvulso;
+  var economia    = avulsoTotal - kitTotal;
+  var margem      = qtd * (precoKit - custo);
+
+  document.getElementById('kitTotalVal').textContent   = fmt2(kitTotal);
+  document.getElementById('kitAvulsoVal').textContent   = fmt2(avulsoTotal);
+  document.getElementById('kitEconomiaVal').textContent = fmt2(economia);
+  document.getElementById('kitMargemVal').textContent   = fmt2(margem);
+
+  kitButtons.forEach(function(n) {
+    var btn = document.getElementById('kitBtn' + n);
+    if (btn) {
+      if (n === qtd) btn.classList.add('active');
+      else btn.classList.remove('active');
+    }
+  });
+}
+
+/* ---------- TREND SUPERAPP ---------- */
+function updateApp() {
+  var usuarios   = parseInt(document.getElementById('appUsuariosSlider').value);
+  var conversao  = parseFloat(document.getElementById('appConversaoSlider').value);
+  var recompra   = parseInt(document.getElementById('appRecompraSlider').value);
+  var precoKit   = 29.90;
+  var custo      = 24.90;
+
+  document.getElementById('appUsuariosVal').textContent  = milhar(usuarios);
+  document.getElementById('appConversaoVal').textContent = conversao.toString().replace('.', ',') + '%';
+  document.getElementById('appRecompraVal').textContent  = recompra + 'x';
+
+  var compradores = usuarios * (conversao / 100);
+  var pedidos      = compradores * recompra;
+  var receita       = pedidos * precoKit;
+  var lucro          = pedidos * (precoKit - custo);
+
+  document.getElementById('appCompradoresVal').textContent = milhar(compradores);
+  document.getElementById('appPedidosVal').textContent      = milhar(pedidos);
+  document.getElementById('appReceitaVal').textContent       = fmt(receita);
+  document.getElementById('appLucroVal').textContent          = fmt(lucro);
+}
+
+calcUpdate();
+updateKit();
+updateApp();
+</script>
+
+</body>
+</html>
