@@ -321,13 +321,9 @@ body {
       <input type="range" min="2590" max="5000" value="3439" step="10" oninput="calcF2()">
     </div>
 
-    <div class="com-label" style="margin-top:4px">Comissão do Rodrigo por venda</div>
-    <div class="com-grid">
-      <button class="com-btn" onclick="setComissao(5)" id="com-5">5%</button>
-      <button class="com-btn active" onclick="setComissao(10)" id="com-10">10%</button>
-      <button class="com-btn" onclick="setComissao(12)" id="com-12">12%</button>
-      <button class="com-btn" onclick="setComissao(15)" id="com-15">15%</button>
-      <button class="com-btn" onclick="setComissao(20)" id="com-20">20%</button>
+    <div class="s-row">
+      <div class="s-label">Comissão do Rodrigo por venda <span id="f2-com-slider-val">3,0%</span></div>
+      <input type="range" min="1.5" max="5" value="3" step="0.5" id="comSlider" oninput="onComSlider()">
     </div>
 
     <div class="calc-results">
@@ -445,14 +441,11 @@ function calcF1(){
 }
 
 // ---- FASE 2 ----
-var comissaoAtual=10;
-function setComissao(p){
-  comissaoAtual=p;
-  [5,10,12,15,20].forEach(function(v){
-    var b=document.getElementById('com-'+v);
-    if(b)b.className=b.className.replace(' active','').replace('active','');
-    if(v===p&&b)b.className+=' active';
-  });
+var comissaoAtual=3;
+function onComSlider(){
+  var sl=document.getElementById('comSlider');
+  comissaoAtual=parseFloat(sl.value);
+  document.getElementById('f2-com-slider-val').textContent=comissaoAtual.toFixed(1).replace('.',',')+'%';
   calcF2();
 }
 function calcF2(){
@@ -483,6 +476,7 @@ function switchTab(fase){
 }
 
 calcF1();
+onComSlider();
 calcF2();
 </script>
 
